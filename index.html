@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Grave vídeos com legendas ao vivo.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>Auto Legenda</title>
+</head>
+<body>
+<header id="appHeader">
+ <div class="brand"><span class="brand-icon">A</span><div><strong>Auto Legenda</strong><small>Vídeo e legendas em tempo real</small></div></div>
+ <div class="header-actions"><span id="status" class="status">Pronto</span><button id="installBtn" class="btn install" hidden>↓ Instalar</button></div>
+</header>
+<main id="main">
+<section class="workspace">
+ <div class="video-shell" id="videoShell">
+  <video id="preview" autoplay muted playsinline></video>
+  <canvas id="renderCanvas" hidden></canvas>
+  <div id="liveCaption" class="live-caption"><span class="speaker-tag">AUTO</span><span id="captionText">Sua legenda aparecerá aqui…</span></div>
+  <div class="video-top"><span id="cameraLabel">Câmera não ativada</span><span id="recBadge" hidden>● GRAVANDO <b id="timer">00:00</b></span></div>
+  <div id="placeholder" class="placeholder"><div class="camera-symbol">◉</div><h2>Seu estúdio de gravação</h2><p>Ative a câmera para visualizar o vídeo e as legendas ao vivo.</p></div>
+  <button id="exitFullscreen" class="exit-fullscreen" hidden aria-label="Sair da tela cheia">✕</button>
+ </div>
+ <div class="controls">
+  <button id="cameraBtn" class="btn primary">Ativar câmera</button>
+  <button id="flipBtn" class="btn" disabled>↔ Câmera</button>
+  <button id="recordBtn" class="btn record" disabled>● Gravar</button>
+  <button id="stopBtn" class="btn stop" disabled>■ Finalizar</button>
+  <button id="fullscreenBtn" class="btn" disabled>⛶ Tela cheia</button>
+ </div>
+ <div class="toolbar">
+  <label>Formato <select id="orientation"><option value="portrait">Vertical 9:16</option><option value="landscape">Horizontal 16:9</option><option value="source">Automático</option></select></label>
+  <label>Legenda <select id="captionStyle"><option value="box">Caixa escura</option><option value="outline">Contorno</option><option value="clean">Limpa</option></select></label>
+  <label class="toggle"><input type="checkbox" id="mirror" checked> Espelhar frontal</label>
+ </div>
+ <div class="notice" id="compatNotice">Use Chrome ou Edge atualizado para melhor suporte a legendas ao vivo. A câmera exige HTTPS ou localhost.</div>
+</section>
+<aside class="side">
+ <section class="panel">
+  <div class="panel-heading"><div><h2>Legendas ao vivo</h2><p>Transcrição durante a gravação</p></div><span class="live-dot"></span></div>
+  <div id="transcript" class="transcript" aria-live="polite"><span class="muted">Aguardando sua fala…</span></div>
+  <div class="settings">
+   <label for="language">Idioma falado</label><select id="language"><option value="pt-BR">Português (Brasil)</option><option value="en-US">English (United States)</option><option value="es-ES">Español</option><option value="pt-PT">Português (Portugal)</option></select>
+   <label for="fontSize">Tamanho da legenda</label><input id="fontSize" type="range" min="22" max="52" value="32">
+   <label for="captionPosition">Posição da legenda</label><select id="captionPosition"><option value="bottom">Embaixo</option><option value="middle">Centro</option><option value="top">Em cima</option></select>
+  </div>
+ </section>
+ <section class="panel speakers">
+  <h2>Vozes detectadas</h2><p class="muted small">Cores experimentais por faixa de tom de voz. Não identificam pessoas com precisão.</p>
+  <div id="speakerLegend"><span class="muted">Aguardando vozes…</span></div>
+ </section>
+ <section class="panel export-panel">
+  <h2>Exportar gravação</h2><p id="recordingInfo" class="muted">Seu vídeo ficará disponível aqui ao finalizar.</p>
+  <button id="downloadBtn" class="btn primary full" disabled>↓ Baixar vídeo legendado</button>
+  <button id="srtBtn" class="btn full" disabled>Baixar legendas (.SRT)</button>
+  <p class="small muted">Vídeo exportado em WebM com legendas incorporadas à imagem. O SRT é um arquivo separado.</p>
+ </section>
+</aside>
+</main>
+<footer>Auto Legenda · Seus vídeos são processados no navegador nesta versão.</footer>
+<script src="app.js"></script>
+</body></html>
